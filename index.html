@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecycleSmart - Bote Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="pantalla-juego" class="hidden">
+        <button onclick="cerrarJuego()" class="btn-cerrar">Cerrar Juego X</button>
+            
+        <section class="game-container">
+            <!-- Panel de Récords -->
+            <div class="stats-panel">
+                <div class="stat-box">Puntos: <span id="score">0</span></div>
+                <div class="stat-box">Tiempo: <span id="timer">0</span>s</div>
+                <div class="stat-box">Mejor récord: <span id="best-name">Nadie</span> (<span id="best-time">0</span>s)</div>
+            </div>
+            <h2>¿Sabes reciclar? ¡Pon a prueba tu conocimiento!</h2>
+            <p>Arrastra los objetos al bote correcto.</p>
+
+            <div class="items-zone" id="items-zone">
+                <div class="draggable" draggable="true" id="item-organico" data-type="organic">🍎</div>
+                <div class="draggable" draggable="true" id="item-papel" data-type="paper">📄</div>
+                <div class="draggable" draggable="true" data-type="glass">🍾</div>
+                <div class="draggable" draggable="true" id="item-metal" data-type="metal">🥫</div>
+                <div class="draggable" draggable="true" id="item-vidrio" data-type="glass">🍷</div>
+                <div class="draggable" draggable="true" id="item-e-waste" data-type="e-waste">💻</div>
+                <div class="draggable" draggable="true" data-type="organic">🍌</div>
+                <div class="draggable" draggable="true" data-type="plastic">🥤</div>
+                <div class="draggable" draggable="true" data-type="metal">🥫</div>
+                <div class="draggable" draggable="true" data-type="paper">📦</div>
+                <div class="draggable" draggable="true" data-type="e-waste">🔋</div>
+                <div class="draggable" draggable="true" data-type="glass">🏺</div>
+            </div>
+
+            <div class="bins-zone">
+                <div class="bin" data-type="e-waste" style="background-color: #e74c3c;">Residuos electrónicos</div>
+                <div class="bin" data-type="plastic" style="background-color: #f39c12;">Plástico</div>
+                <div class="bin" data-type="metal" style="background-color: #f1c40f;">Metal</div>
+                <div class="bin" data-type="glass" style="background-color: #27ae60;">Vidrio</div>
+                <div class="bin" data-type="paper" style="background-color: #3498db;">Papel y Cartón</div>
+                <div class="bin" data-type="organic" style="background-color: #7f8c8d;">Orgánico</div>
+            </div>
+
+            <div class="leaderboard-section">
+                <h3>Historial de Mejores Tiempos</h3>
+                <table id="records-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Tiempo (s)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-body">
+                        <!-- Los registros aparecerán aquí -->
+                    </tbody>
+                </table>
+                
+                <button onclick="borrarRegistros()" class="btn-reset">Limpiar Récords 🗑️</button>
+            </div>
+        </section>
+    </div>
+
+    <header>
+        <div class="game-launcher" onclick="irAlJuego()">
+            <img src="/imagenes/bote reclicaje normal.png" alt="Jugar" class="img-static">
+            <img src="/imagenes/bote reclicaje animado.png" alt="Jugar" class="img-hover">
+        </div>
+
+
+        <div class="logo-container">
+            <div class="icon-circle">♻️</div>
+            <h1>RecycleSmart: Bote de Reciclaje Inteligente</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Inicio</a></li>
+                <li><a href="que son.html">¿Que són?</a></li>
+                <li><a href="ubicaciones.html">Ubicaciones</a></li>
+                <li><a href="proceso.html">Proceso</a></li>
+                <li><a href="contacto.html">Conócenos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Bienvenidos a RecycleSmart: El Futuro del Reciclaje Inteligente</h1>
+                <a href="que son.html">
+                    <button class="btn-consultar">Descubre más</button>
+                </a>
+            </div>
+            
+            <div class="float-icon icon-1">♻️</div>
+            <div class="float-icon icon-2">🔋</div>
+            <div class="float-icon icon-3">📊</div>
+            <div class="float-icon icon-4">📶</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 RecycleSmart - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

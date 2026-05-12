@@ -4,6 +4,15 @@ let tiempo = 0;
 let intervalo;
 let juegoActivo = false;
 
+const razonesError = {
+    'organic': 'Los botes orgánicos son solo para restos de comida o plantas que se descomponen naturalmente.',
+    'paper': 'El papel y cartón deben ir aquí para que las fibras de celulosa se puedan reutilizar.',
+    'glass': 'El vidrio es 100% reciclable, pero si se mezcla con otros materiales, puede ser peligroso o arruinar el proceso.',
+    'metal': 'Los metales como el aluminio son valiosos; reciclarlos ahorra un 95% de energía.',
+    'plastic': 'El plástico y unicel tardan siglos en degradarse; aquí se separan para evitar contaminación por microplásticos.',
+    'e-waste': '¡Cuidado! Los electrónicos tienen metales pesados tóxicos que dañan el suelo si no se manejan con cuidado.'
+};
+
 // 2. Elementos del DOM (Seleccionados una sola vez)
 const scoreDisplay = document.getElementById('score');
 const timerDisplay = document.getElementById('timer');
@@ -61,8 +70,21 @@ bins.forEach(bin => {
                 finalizarJuego();
             }
         } else {
-            // Error
-            alert("¡Ups! Ese objeto no va en este bote.");
+            // --- EXPLICACIÓN PERSONALIZADA ---
+            const emojiObjeto = draggingItem.innerText; // Captura el emoji (ej. 📄)
+            
+            // Obtenemos el nombre del bote para el mensaje
+            const nombresBotes = {
+                'organic': 'Bote Orgánico',
+                'paper': 'Bote de Papel y Cartón',
+                'glass': 'Bote de Vidrio',
+                'metal': 'Bote de Metal',
+                'plastic': 'Bote de Plástico',
+                'e-waste': 'Bote de Residuos Electrónicos'
+            };
+
+            const mensaje = `El ${emojiObjeto} no va en el ${nombresBotes[binType]}, porque: \n\n${razonesError[binType]}`;
+            alert(mensaje);
         }
     });
 });

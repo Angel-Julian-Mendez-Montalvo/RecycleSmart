@@ -644,3 +644,102 @@ hr {
     font-style: italic;
     color: #7f8c8d;
 }
+
+
+.curiosidades-main {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.curious-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.curious-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-bottom: 5px solid #27ae60; /* Detalle verde abajo */
+    transition: transform 0.3s ease;
+}
+
+.curious-card:hover {
+    transform: translateY(-10px); /* Efecto de levante */
+}
+
+.curious-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.curious-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.curious-card p {
+    color: #5d6d7e;
+    line-height: 1.6;
+}
+
+.extra-info {
+    margin-top: 60px;
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+.tiempos-descomposicion {
+    margin-top: 60px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.time-card {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-align: left;
+    border-left: 8px solid #ccc;
+}
+
+.time-tag {
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-right: 20px;
+    min-width: 140px;
+    text-align: center;
+    color: white;
+}
+
+/* Colores por urgencia */
+.short { background-color: #27ae60; }    /* Verde - Rápido */
+.medium { background-color: #f1c40f; }   /* Amarillo - Medio */
+.long { background-color: #e67e22; }     /* Naranja - Mucho tiempo */
+.infinite { background-color: #e74c3c; } /* Rojo - Peligroso/Eterno */
+
+.time-content {
+    font-size: 1.1rem;
+    color: #2c3e50;
+}
